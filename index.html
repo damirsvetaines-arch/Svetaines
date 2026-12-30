@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NORD — barber studija Vilniuje</title>
+<meta name="description" content="Šiuolaikinė barber studija Vilniuje: klasikinis kirpimas, fade, barzda. Rezervuok laiką internetu.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0b0b0d;
+    --panel:#131316;
+    --panel-2:#17171b;
+    --line:rgba(255,255,255,.09);
+    --text:#f4f1ea;
+    --muted:#a3a09a;
+    --gold:#d8b25a;
+    --gold-2:#b98f2e;
+    --dark:#14110a;
+    color-scheme:dark;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--gold);color:var(--dark)}
+  a{color:inherit}
+  img,svg{display:block;max-width:100%}
+  h1,h2,h3{font-family:Oswald,"Arial Narrow",sans-serif;font-weight:600;line-height:1.05;margin:0;letter-spacing:.01em}
+  p{margin:0}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+  .gold{color:var(--gold)}
+  .muted{color:var(--muted)}
+  :focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
+  [hidden]{display:none !important}
+
+  /* ---------- Header ---------- */
+  .site-header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(11,11,13,.82);
+    backdrop-filter:blur(14px);
+    -webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line);
+  }
+  .header-inner{height:70px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+  .logo{
+    font-family:Oswald,sans-serif;font-weight:700;font-size:1.35rem;letter-spacing:.22em;
+    text-decoration:none;display:inline-flex;align-items:center;gap:10px;
+  }
+  .logo-dot{width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 14px rgba(216,178,90,.9)}
+  .logo small{font-family:Inter,sans-serif;font-weight:500;font-size:.62rem;letter-spacing:.28em;color:var(--muted);margin-left:2px}
+  .nav-links{display:flex;align-items:center;gap:28px}
+  .nav-links a{font-size:.92rem;color:var(--muted);text-decoration:none;transition:color .2s}
+  .nav-links a:hover{color:var(--text)}
+  .nav-cta{display:flex;align-items:center;gap:14px}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    padding:13px 24px;border-radius:999px;border:0;cursor:pointer;
+    font:600 .95rem Inter,sans-serif;text-decoration:none;
+    background:linear-gradient(180deg,#e6c77a,#c9a144);color:var(--dark);
+    box-shadow:0 8px 24px rgba(201,161,68,.22);
+    transition:transform .2s, filter .2s, box-shadow .2s;
+  }
+  .btn:hover{transform:translateY(-1px);filter:brightness(1.06);box-shadow:0 10px 30px rgba(201,161,68,.3)}
+  .btn:active{transform:translateY(0)}
+  .btn-ghost{
+    background:transparent;color:var(--text);border:1px solid rgba(255,255,255,.22);
+    box-shadow:none;
+  }
+  .btn-ghost:hover{border-color:var(--gold);color:var(--gold);box-shadow:none}
+  .btn-sm{padding:10px 18px;font-size:.88rem}
+  .burger{
+    display:none;background:transparent;border:1px solid var(--line);color:var(--text);
+    width:42px;height:42px;border-radius:12px;cursor:pointer;place-items:center;
+  }
+  .burger svg{width:20px;height:20px}
+
+  /* ---------- Hero ---------- */
+  .hero{position:relative;overflow:hidden;padding:88px 0 64px}
+  .hero::before{
+    content:"";position:absolute;left:50%;top:-260px;width:900px;height:600px;
+    transform:translateX(-50%);
+    background:radial-gradient(closest-side,rgba(216,178,90,.16),transparent 70%);
+    pointer-events:none;
+  }
+  .hero-grid{position:relative;display:grid;grid-template-columns:1.08fr .92fr;gap:56px;align-items:center}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:10px;
+    font-size:.74rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);
+    margin-bottom:22px;
+  }
+  .eyebrow::before{content:"";width:28px;height:1px;background:var(--gold)}
+  .hero h1{font-size:clamp(2.9rem,6.6vw,5rem);text-transform:uppercase;letter-spacing:.005em}
+  .hero .lead{color:var(--muted);font-size:1.08rem;max-width:46ch;margin-top:22px}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+  .hero-note{display:flex;align-items:center;gap:10px;margin-top:26px;font-size:.86rem;color:var(--muted)}
+  .dot-live{width:8px;height:8px;border-radius:50%;background:#6fcf97;box-shadow:0 0 0 4px rgba(111,207,151,.14)}
+
+  .hero-card{
+    position:relative;background:linear-gradient(150deg,rgba(255,255,255,.075),rgba(255,255,255,.02) 55%,rgba(216,178,90,.06));
+    border:1px solid var(--line);border-radius:24px;padding:26px;
+    box-shadow:0 30px 60px rgba(0,0,0,.45);
+  }
+  .hero-card::after{
+    content:"";position:absolute;right:-1px;top:-1px;width:90px;height:90px;border-top:1px solid rgba(216,178,90,.5);border-right:1px solid rgba(216,178,90,.5);border-top-right-radius:24px;pointer-events:none;
+  }
+  .card-top{display:flex;align-items:center;gap:18px}
+  .pole{
+    width:44px;height:150px;border-radius:22px;flex-shrink:0;
+    background:repeating-linear-gradient(135deg,#c9a227 0 13px,#f2efe9 13px 26px,#8a1c1c 26px 39px);
+    box-shadow:inset 0 0 0 3px rgba(0,0,0,.55),0 12px 24px rgba(0,0,0,.4);
+  }
+  .badge{
+    display:inline-block;font-size:.68rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;
+    color:#9fe3b8;background:rgba(111,207,151,.12);border:1px solid rgba(111,207,151,.25);
+    padding:5px 11px;border-radius:999px;
+  }
+  .card-title{font-family:Oswald,sans-serif;font-size:1.45rem;margin-top:10px}
+  .chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:26px}
+  .chip{
+    font:600 .85rem Inter,sans-serif;color:var(--text);background:rgba(255,255,255,.05);
+    border:1px solid var(--line);padding:9px 15px;border-radius:999px;cursor:pointer;
+    transition:all .2s;
+  }
+  .chip:hover{border-color:rgba(216,178,90,.5)}
+  .chip.active{background:var(--gold);border-color:var(--gold);color:var(--dark)}
+  .chosen{margin-top:18px;font-size:.9rem;color:var(--muted)}
+  .chosen strong{color:var(--gold);font-weight:600}
+  .card-foot{
+    display:flex;justify-content:space-between;gap:12px;margin-top:24px;padding-top:16px;
+    border-top:1px solid var(--line);font-size:.84rem;color:var(--muted);
+  }
+  .card-foot b{color:var(--text);font-weight:600}
+
+  /* ---------- Stats ---------- */
+  .stats{
+    display:grid;grid-template-columns:repeat(4,1fr);
+    border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+    margin-top:58px;
+  }
+  .stat{padding:26px 22px;border-left:1px solid var(--line)}
+  .stat:first-child{border-left:0}
+  .stat b{display:block;font-family:Oswald,sans-serif;font-size:2rem;font-weight:600;letter-spacing:.02em}
+  .stat span{font-size:.84rem;color:var(--muted)}
+
+  /* ---------- Sections ---------- */
+  section{padding:84px 0;scroll-margin-top:70px}
+  .section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:34px}
+  .section-head h2{font-size:clamp(2rem,4vw,2.8rem);text-transform:uppercase}
+  .section-head .sub{color:var(--muted);max-width:44ch;margin-top:12px}
+  .link-arrow{color:var(--gold);text-decoration:none;font-weight:600;font-size:.92rem;white-space:nowrap}
+  .link-arrow:hover{text-decoration:underline}
+
+  .services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .service{
+    background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px;
+    display:flex;flex-direction:column;transition:border-color .25s, transform .25s, box-shadow .25s;
+  }
+  .service:hover{border-color:rgba(216,178,90,.45);transform:translateY(-3px);box-shadow:0 18px 40px rgba(0,0,0,.35)}
+  .service .num{font-family:Oswald,sans-serif;font-size:.82rem;letter-spacing:.18em;color:var(--gold)}
+  .service h3{font-size:1.4rem;margin:12px 0 8px;text-transform:uppercase}
+  .service p{color:var(--muted);font-size:.92rem;flex:1}
+  .service .meta{display:flex;justify-content:space-between;align-items:center;margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
+  .price{font-family:Oswald,sans-serif;font-size:1.55rem;color:var(--gold);font-weight:600}
+  .dur{font-size:.82rem;color:var(--muted)}
+
+  /* ---------- How ---------- */
+  .how{background:linear-gradient(180deg,#0e0e11,#0b0b0d)}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .step{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:26px}
+  .step-num{
+    width:42px;height:42px;border-radius:50%;display:grid;place-items:center;
+    font-family:Oswald,sans-serif;font-size:1.1rem;color:var(--gold);
+    border:1px solid rgba(216,178,90,.45);background:radial-gradient(circle at 30% 30%,rgba(216,178,90,.2),transparent 70%);
+  }
+  .step h3{margin:18px 0 8px;font-size:1.3rem;text-transform:uppercase}
+  .step p{color:var(--muted);font-size:.93rem}
+
+  /* ---------- Booking ---------- */
+  .booking{background:#101013;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .booking-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:56px;align-items:start}
+  .info-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px 24px;margin-top:30px}
+  .info-grid b{display:block;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:5px;font-weight:600}
+  .info-grid span{font-size:.93rem;color:var(--text)}
+  .form-card{background:var(--panel-2);border:1px solid var(--line);border-radius:22px;padding:28px;box-shadow:0 24px 50px rgba(0,0,0,.35)}
+  .field{margin-bottom:14px}
+  .field label{display:block;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:7px;font-weight:600}
+  input,select{
+    width:100%;background:#0d0d0f;border:1px solid rgba(255,255,255,.13);border-radius:12px;
+    padding:12px 14px;color:var(--text);font:500 .95rem Inter,sans-serif;
+  }
+  input:focus,select:focus{border-color:var(--gold);outline:none;box-shadow:0 0 0 3px rgba(216,178,90,.15)}
+  .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .total{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px dashed rgba(255,255,255,.16);margin-top:6px;padding-top:16px;margin-bottom:16px;font-size:.95rem;color:var(--muted)}
+  .total strong{color:var(--gold);font-family:Oswald,sans-serif;font-size:1.3rem;font-weight:600}
+  .form-card .btn{width:100%}
+  .tiny{font-size:.78rem;color:var(--muted);margin-top:12px}
+  .success{background:var(--panel-2);border:1px solid rgba(216,178,90,.4);border-radius:22px;padding:30px}
+  .success h3{font-size:1.7rem;text-transform:uppercase;margin-bottom:10px}
+  .success ul{list-style:none;padding:0;margin:16px 0;display:grid;gap:8px}
+  .success li{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:8px;font-size:.93rem}
+  .success li span{color:var(--muted)}
+  .success .btn{margin-top:8px}
+
+  /* ---------- Team / Reviews ---------- */
+  .team-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .member{display:flex;align-items:center;gap:16px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px}
+  .avatar{
+    width:56px;height:56px;border-radius:50%;display:grid;place-items:center;flex-shrink:0;
+    font-family:Oswald,sans-serif;font-size:1.25rem;color:var(--gold);
+    border:1px solid rgba(216,178,90,.5);
+    background:radial-gradient(circle at 30% 30%,rgba(216,178,90,.25),transparent 70%);
+  }
+  .member h3{font-size:1.15rem}
+  .member p{color:var(--muted);font-size:.84rem}
+  .reviews-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .review{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:14px}
+  .stars{color:var(--gold);letter-spacing:.18em;font-size:.9rem}
+  .review p{font-size:.95rem}
+  .review cite{font-style:normal;color:var(--muted);font-size:.85rem;margin-top:auto}
+
+  /* ---------- Footer ---------- */
+  .site-footer{border-top:1px solid var(--line);padding:30px 0 40px;color:var(--muted);font-size:.84rem}
+  .footer-inner{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+  .footer-inner b{color:var(--text)}
+
+  /* ---------- Reveal ---------- */
+  .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease, transform .6s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:960px){
+    .hero-grid{grid-template-columns:1fr;gap:40px}
+    .hero{padding:64px 0 48px}
+    .services-grid,.steps,.team-grid,.reviews-grid{grid-template-columns:repeat(2,1fr)}
+    .booking-grid{grid-template-columns:1fr;gap:36px}
+  }
+  @media (max-width:860px){
+    .nav-links{
+      position:fixed;top:70px;left:0;right:0;
+      flex-direction:column;align-items:stretch;gap:0;
+      background:rgba(11,11,13,.98);border-bottom:1px solid var(--line);
+      padding:10px 24px 18px;
+      opacity:0;transform:translateY(-8px);pointer-events:none;transition:opacity .2s, transform .2s;
+    }
+    .nav-links.open{opacity:1;transform:none;pointer-events:auto}
+    .nav-links a{padding:13px 0;border-bottom:1px solid var(--line);font-size:1rem;color:var(--text)}
+    .nav-links a:last-child{border-bottom:0}
+    .nav-cta .btn{display:none}
+    .burger{display:grid}
+  }
+  @media (max-width:640px){
+    .wrap{padding:0 18px}
+    section{padding:64px 0}
+    .stats{grid-template-columns:1fr 1fr;margin-top:44px}
+    .stat{border-left:0;border-top:1px solid var(--line);padding:20px 14px}
+    .stat:nth-child(odd){border-right:1px solid var(--line)}
+    .stat:nth-child(-n+2){border-top:0}
+    .stat b{font-size:1.7rem}
+    .services-grid,.steps,.team-grid,.reviews-grid{grid-template-columns:1fr}
+    .section-head{flex-direction:column;align-items:flex-start;gap:12px}
+    .info-grid{grid-template-columns:1fr}
+    .grid-2{grid-template-columns:1fr}
+    .form-card,.success{padding:22px}
+    .hero h1{font-size:clamp(2.6rem,11vw,3.4rem)}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .reveal{opacity:1;transform:none;transition:none}
+    *{transition:none !important}
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top" aria-label="NORD barber studija — pradžia">
+      <span class="logo-dot" aria-hidden="true"></span>NORD<small>BARBER</small>
+    </a>
+    <nav class="nav-links" id="nav" aria-label="Pagrindinė navigacija">
+      <a href="#paslaugos">Paslaugos</a>
+      <a href="#kaip">Kaip tai veikia</a>
+      <a href="#meistrai">Meistrai</a>
+      <a href="#atsiliepimai">Atsiliepimai</a>
+      <a href="#kontaktai">Kontaktai</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-sm" href="#rezervacija">Rezervuoti laiką</a>
+      <button class="burger" type="button" aria-label="Atidaryti meniu" aria-expanded="false" aria-controls="nav">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <div class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow">Barber studija · Vilnius</div>
+          <h1>Geras kirpimas.<br><span class="gold">Be eilių.</span></h1>
+          <p class="lead">Šiuolaikinė barber studija Vilniuje. Klasika, fade ir barzda — pas meistrus, kurie iš tiesų girdi, ko nori.</p>
+          <div class="hero-actions">
+            <a class="btn" href="#rezervacija">Rezervuoti laiką</a>
+            <a class="btn btn-ghost" href="#paslaugos">Paslaugos ir kainos</a>
+          </div>
+          <div class="hero-note"><span class="dot-live" aria-hidden="true"></span>Priimame šiandien · I–VI 10:00–20:00</div>
+        </div>
+
+        <aside class="hero-card" aria-label="Laisvi laikai šiandien">
+          <div class="card-top">
+            <div class="pole" aria-hidden="true"></div>
+            <div>
+              <span class="badge">Atidaryta šiandien</span>
+              <div class="card-title">Laisvi laikai</div>
+            </div>
+          </div>
+          <div class="chips" role="group" aria-label="Pasirink laiką">
+            <button class="chip active" type="button" data-time="10:00" aria-pressed="true">10:00</button>
+            <button class="chip" type="button" data-time="11:30" aria-pressed="false">11:30</button>
+            <button class="chip" type="button" data-time="13:00" aria-pressed="false">13:00</button>
+            <button class="chip" type="button" data-time="14:30" aria-pressed="false">14:30</button>
+            <button class="chip" type="button" data-time="16:00" aria-pressed="false">16:00</button>
+            <button class="chip" type="button" data-time="17:30" aria-pressed="false">17:30</button>
+          </div>
+          <p class="chosen">Pasirinkta: <strong id="chosenTime">10:00</strong></p>
+          <div class="card-foot">
+            <span>Gedimino pr. 00, Vilnius</span>
+            <span>nuo <b>€12</b></span>
+          </div>
+        </aside>
+      </div>
+
+      <div class="stats" aria-label="Skaičiai apie studiją">
+        <div class="stat"><b>12</b><span>metų patirties</span></div>
+        <div class="stat"><b>4</b><span>meistrai komandoje</span></div>
+        <div class="stat"><b>9 000+</b><span>atliktų kirpimų</span></div>
+        <div class="stat"><b>4.9</b><span>klientų įvertinimas</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SERVICES -->
+  <section id="paslaugos">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Kainoraštis</div>
+          <h2>Paslaugos ir <span class="gold">kainos</span></h2>
+          <p class="sub">Skaidrios kainos be netikėtumų. Kiekvienas vizitas prasideda trumpu pokalbiu apie tai, ko nori.</p>
+        </div>
+        <a class="link-arrow" href="#rezervacija">Rezervuoti laiką →</a>
+      </div>
+
+      <div class="services-grid">
+        <article class="service">
+          <div class="num">01</div>
+          <h3>Klasikinis kirpimas</h3>
+          <p>Žirklės, mašinėlė ir kruopštus perėjimas. Tvarkinga forma kiekvieną dieną.</p>
+          <div class="meta"><span class="price">€18</span><span class="dur">40 min</span></div>
+        </article>
+        <article class="service">
+          <div class="num">02</div>
+          <h3>Fade kirpimas</h3>
+          <p>Sklandus perėjimas nuo odos iki viršaus — tinka tiek trumpiems, tiek ilgesniems plaukams.</p>
+          <div class="meta"><span class="price">€20</span><span class="dur">45 min</span></div>
+        </article>
+        <article class="service">
+          <div class="num">03</div>
+          <h3>Barzdos formavimas</h3>
+          <p>Kontūrai, karštas rankšluostis ir aliejus, kuris išlieka visą dieną.</p>
+          <div class="meta"><span class="price">€12</span><span class="dur">25 min</span></div>
+        </article>
+        <article class="service">
+          <div class="num">04</div>
+          <h3>Kirpimas + barzda</h3>
+          <p>Pilnas komplektas su nuolaida — dažniausiai renkasi nuolatiniai klientai.</p>
+          <div class="meta"><span class="price">€28</span><span class="dur">60 min</span></div>
+        </article>
+        <article class="service">
+          <div class="num">05</div>
+          <h3>Vaikų kirpimas (iki 12 m.)</h3>
+          <p>Ramus ir draugiškas kirpimas mažiesiems — be ašarų ir skubėjimo.</p>
+          <div class="meta"><span class="price">€12</span><span class="dur">30 min</span></div>
+        </article>
+        <article class="service">
+          <div class="num">06</div>
+          <h3>Galvos odos priežiūra</h3>
+          <p>Valomasis šampūnas, masažas ir drėkinimas. Atpalaiduoja po ilgos dienos.</p>
+          <div class="meta"><span class="price">€15</span><span class="dur">30 min</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW -->
+  <section class="how" id="kaip">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Paprasta</div>
+          <h2>Kaip tai <span class="gold">veikia</span></h2>
+        </div>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <h3>Išsirink paslaugą</h3>
+          <p>Peržiūrėk kainas ir pasirink tai, ko iš tiesų reikia. Nežinai, ko nori? Padėsime vietoje.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <h3>Rezervuok laiką</h3>
+          <p>Užpildyk trumpą formą — parinksime tau patogiausią laiką ir meistrą.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <h3>Ateik ir mėgaukis</h3>
+          <p>Lauksime tavęs nurodytu laiku. Kavos puodelis — mūsų sąskaita.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOOKING -->
+  <section class="booking" id="rezervacija">
+    <div class="wrap">
+      <div class="booking-grid">
+        <div>
+          <div class="eyebrow">Rezervacija</div>
+          <h2 style="font-size:clamp(2rem,4vw,2.8rem);text-transform:uppercase">Užsisakyk <span class="gold">laiką</span></h2>
+          <p class="sub muted" style="margin-top:14px;max-width:44ch">Užpildyk formą — patvirtinsime per kelias minutes. Jei patogiau, tiesiog paskambink.</p>
+          <div class="info-grid">
+            <div><b>Adresas</b><span>Gedimino pr. 00, Vilnius</span></div>
+            <div><b>Telefonas</b><span>+370 600 00 000</span></div>
+            <div><b>Darbo laikas</b><span>I–VI 10:00–20:00<br>VII 11:00–16:00</span></div>
+            <div><b>El. paštas</b><span>labas@nordbarber.lt</span></div>
+          </div>
+        </div>
+
+        <div>
+          <form class="form-card" id="bookingForm" novalidate>
+            <div class="field">
+              <label for="service">Paslauga</label>
+              <select id="service" name="service" required>
+                <option value="klasikinis" data-price="18" data-dur="40">Klasikinis kirpimas — €18 · 40 min</option>
+                <option value="fade" data-price="20" data-dur="45">Fade kirpimas — €20 · 45 min</option>
+                <option value="barzda" data-price="12" data-dur="25">Barzdos formavimas — €12 · 25 min</option>
+                <option value="komplektas" data-price="28" data-dur="60">Kirpimas + barzda — €28 · 60 min</option>
+                <option value="vaikams" data-price="12" data-dur="30">Vaikų kirpimas — €12 · 30 min</option>
+                <option value="prieziura" data-price="15" data-dur="30">Galvos odos priežiūra — €15 · 30 min</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="barber">Meistras</label>
+              <select id="barber" name="barber" required>
+                <option value="betkuris">Bet kuris meistras</option>
+                <option value="andrius">Andrius</option>
+                <option value="tomas">Tomas</option>
+                <option value="juste">Justė</option>
+              </select>
+            </div>
+            <div class="grid-2">
+              <div class="field">
+                <label for="date">Data</label>
+                <input type="date" id="date" name="date" required>
+              </div>
+              <div class="field">
+                <label for="time">Laikas</label>
+                <select id="time" name="time" required>
+                  <option value="" disabled selected>Pasirinkite</option>
+                  <option>10:00</option><option>11:30</option><option>13:00</option>
+                  <option>14:30</option><option>16:00</option><option>17:30</option><option>19:00</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label for="name">Vardas</label>
+              <input type="text" id="name" name="name" autocomplete="name" placeholder="Pvz., Rokas" required minlength="2">
+            </div>
+            <div class="field">
+              <label for="phone">Telefonas</label>
+              <input type="tel" id="phone" name="phone" autocomplete="tel" placeholder="+370 6xx xxxxx" required minlength="6">
+            </div>
+            <div class="total"><span>Viso: <span id="totalDur">40 min</span></span><strong id="totalPrice">€18</strong></div>
+            <button class="btn" type="submit">Rezervuoti laiką</button>
+            <p class="tiny">Demonstracinė forma — duomenys neišsaugomi ir niekur nesiunčiami.</p>
+          </form>
+
+          <div class="success" id="success" role="status" aria-live="polite" hidden>
+            <h3>Rezervacija <span class="gold">priimta!</span></h3>
+            <p>Dėkojame, <strong id="sName"></strong>. Jūsų rezervacija:</p>
+            <ul>
+              <li><span>Paslauga</span><b id="sService"></b></li>
+              <li><span>Meistras</span><b id="sBarber"></b></li>
+              <li><span>Laikas</span><b id="sDateTime"></b></li>
+            </ul>
+            <p class="tiny">Tai demonstracinė forma — duomenys neišsaugomi.</p>
+            <button class="btn btn-ghost" type="button" id="againBtn">Rezervuoti dar kartą</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEAM -->
+  <section id="meistrai">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Komanda</div>
+          <h2>Mūsų <span class="gold">meistrai</span></h2>
+        </div>
+      </div>
+      <div class="team-grid">
+        <div class="member">
+          <div class="avatar" aria-hidden="true">A</div>
+          <div><h3>Andrius</h3><p>Įkūrėjas · senior barber, 12 metų patirtis</p></div>
+        </div>
+        <div class="member">
+          <div class="avatar" aria-hidden="true">T</div>
+          <div><h3>Tomas</h3><p>Barber · fade ir klasikos specialistas</p></div>
+        </div>
+        <div class="member">
+          <div class="avatar" aria-hidden="true">J</div>
+          <div><h3>Justė</h3><p>Stilistė · kirpimai ir galvos odos priežiūra</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section id="atsiliepimai" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Klientai</div>
+          <h2>Ką sako <span class="gold">klientai</span></h2>
+        </div>
+      </div>
+      <div class="reviews-grid">
+        <blockquote class="review">
+          <div class="stars" aria-label="5 iš 5">★★★★★</div>
+          <p>„Geriausias kirpimas, kokį esu turėjęs Vilniuje. Viskas aišku, laiku ir be eilių.“</p>
+          <cite>— Rokas, nuolatinis klientas</cite>
+        </blockquote>
+        <blockquote class="review">
+          <div class="stars" aria-label="5 iš 5">★★★★★</div>
+          <p>„Atėjau pirmą kartą ir likau nuolatiniu klientu. Fade — tobulas.“</p>
+          <cite>— Mantas</cite>
+        </blockquote>
+        <blockquote class="review">
+          <div class="stars" aria-label="5 iš 5">★★★★★</div>
+          <p>„Maloni atmosfera ir meistrų dėmesys detalėms. Rekomenduoju.“</p>
+          <cite>— Ieva</cite>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer" id="kontaktai">
+  <div class="wrap footer-inner">
+    <div><b>NORD</b> barber studija · Gedimino pr. 00, Vilnius · +370 600 00 000</div>
+    <div>Demonstracinė svetainė portfoliui · © <span id="year">2026</span></div>
+  </div>
+</footer>
+
+<script>
+  const $ = (sel, root = document) => root.querySelector(sel);
+  const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+
+  // Mobile menu
+  const burger = $('.burger');
+  const nav = $('#nav');
+  burger.addEventListener('click', () => {
+    const open = nav.classList.toggle('open');
+    burger.setAttribute('aria-expanded', String(open));
+    burger.setAttribute('aria-label', open ? 'Uždaryti meniu' : 'Atidaryti meniu');
+  });
+  $$('#nav a').forEach(a => a.addEventListener('click', () => {
+    nav.classList.remove('open');
+    burger.setAttribute('aria-expanded', 'false');
+  }));
+
+  // Hero time chips
+  const chips = $$('.chip');
+  const chosenTime = $('#chosenTime');
+  chips.forEach(chip => chip.addEventListener('click', () => {
+    chips.forEach(c => { c.classList.remove('active'); c.setAttribute('aria-pressed', 'false'); });
+    chip.classList.add('active');
+    chip.setAttribute('aria-pressed', 'true');
+    chosenTime.textContent = chip.dataset.time;
+  }));
+
+  // Booking: live total
+  const form = $('#bookingForm');
+  const serviceSelect = $('#service');
+  const totalPrice = $('#totalPrice');
+  const totalDur = $('#totalDur');
+  const dateInput = $('#date');
+
+  function updateTotal() {
+    const opt = serviceSelect.options[serviceSelect.selectedIndex];
+    totalPrice.textContent = '€' + opt.dataset.price;
+    totalDur.textContent = opt.dataset.dur + ' min';
+  }
+  serviceSelect.addEventListener('change', updateTotal);
+  updateTotal();
+
+  // Date cannot be in the past
+  const today = new Date();
+  const iso = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+  dateInput.min = iso;
+
+  // Simulated booking (demo only — saves nothing)
+  const success = $('#success');
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!form.reportValidity()) return;
+    const data = new FormData(form);
+    const opt = serviceSelect.options[serviceSelect.selectedIndex];
+    const dateStr = new Date(String(data.get('date')) + 'T00:00:00').toLocaleDateString('lt-LT', { year: 'numeric', month: 'long', day: 'numeric' });
+    const barberSel = $('#barber');
+    const barberLabel = barberSel.options[barberSel.selectedIndex].textContent;
+
+    $('#sName').textContent = String(data.get('name')).trim();
+    $('#sService').textContent = serviceSelect.options[serviceSelect.selectedIndex].textContent.split(' — ')[0];
+    $('#sBarber').textContent = barberLabel;
+    $('#sDateTime').textContent = dateStr + ', ' + data.get('time');
+
+    form.hidden = true;
+    success.hidden = false;
+    success.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+
+  $('#againBtn').addEventListener('click', () => {
+    form.reset();
+    updateTotal();
+    success.hidden = true;
+    form.hidden = false;
+    form.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+
+  // Reveal on scroll
+  const revealEls = $$('.service, .stat, .step, .member, .review, .section-head');
+  revealEls.forEach(el => el.classList.add('reveal'));
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(en => {
+        if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.12 });
+    revealEls.forEach(el => io.observe(el));
+  } else {
+    revealEls.forEach(el => el.classList.add('in'));
+  }
+
+  $('#year').textContent = String(new Date().getFullYear());
+</script>
+</body>
+</html>
