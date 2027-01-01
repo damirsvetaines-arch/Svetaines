@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GURMANDA: masažas ir dienos SPA Vilniuje</title>
+<meta name="description" content="GURMANDA – masažo ir dienos SPA studija Vilniuje, Tolminkiemio g. 11-30. Susisiekite el. paštu dėl vizito.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b0f0d;--panel:#121814;--text:#f4efe4;--muted:#aaa49a;--accent:#d2b078;
+  --accent-ink:#15110a;--accent-soft:rgba(210,176,120,.14);--accent-line:rgba(210,176,120,.45);
+  --line:rgba(255,255,255,.09);--glow:rgba(210,176,120,.14);--head:"Cormorant Garamond", Georgia, "Times New Roman", serif;--body:Inter, system-ui, sans-serif;--tt:none;--radius:24px;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--body);line-height:1.6;-webkit-font-smoothing:antialiased}
+::selection{background:var(--accent);color:var(--accent-ink)}
+a{color:inherit}
+img,svg{display:block;max-width:100%}
+h1,h2,h3{margin:0;font-family:var(--head);font-weight:600;line-height:1.06;letter-spacing:.01em;text-transform:var(--tt)}
+p{margin:0}
+.wrap{max-width:1140px;margin:0 auto;padding:0 24px}
+.accent{color:var(--accent)}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font:600 .72rem/1.4 var(--body);letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin-bottom:20px}
+.eyebrow::before{content:"";width:26px;height:1px;background:var(--accent)}
+.site-header{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:1px solid var(--line)}
+.header-inner{height:74px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{font-family:var(--head);font-weight:700;font-size:1.35rem;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;display:inline-flex;align-items:center;gap:10px;line-height:1}
+.brand-dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 14px var(--accent);flex-shrink:0}
+.brand small{font-family:var(--body);font-weight:500;font-size:.6rem;letter-spacing:.22em;color:var(--muted);text-transform:uppercase}
+.nav{display:flex;align-items:center;gap:26px}
+.nav a{font-size:.9rem;color:var(--muted);text-decoration:none}
+.nav a:hover{color:var(--text)}
+.header-cta{display:flex;align-items:center;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 24px;border-radius:999px;border:0;cursor:pointer;font:600 .9rem/1 var(--body);letter-spacing:.02em;text-decoration:none;background:var(--accent);color:var(--accent-ink);transition:transform .2s,filter .2s}
+.btn:hover{transform:translateY(-1px);filter:brightness(1.07)}
+.btn-sm{padding:10px 18px;font-size:.82rem}
+.btn-ghost{background:transparent;color:var(--text);border:1px solid rgba(255,255,255,.22)}
+.btn-ghost:hover{border-color:var(--accent);color:var(--accent);filter:none}
+.burger{display:none;background:transparent;border:1px solid var(--line);color:var(--text);width:42px;height:42px;border-radius:12px;cursor:pointer;place-items:center}
+.burger svg{width:20px;height:20px}
+
+.hero{position:relative;overflow:hidden;padding:84px 0 66px}
+.hero::before{content:"";position:absolute;left:50%;top:-280px;width:900px;height:620px;transform:translateX(-50%);background:radial-gradient(closest-side,var(--glow),transparent 70%);pointer-events:none}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+.hero h1{font-size:clamp(2.5rem,5.6vw,4.7rem)}
+.lead{color:var(--muted);font-size:1.06rem;max-width:48ch;margin-top:22px}
+.offer{margin-top:20px;color:var(--text);font-size:.97rem;max-width:50ch}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.hero-facts{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:38px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:.82rem}
+.hero-facts span{display:inline-flex;align-items:center;gap:9px}
+.hero-facts span::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--accent);flex-shrink:0}
+.hero-card{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:30px;box-shadow:0 30px 60px rgba(0,0,0,.42)}
+.hero-card::after{content:"";position:absolute;right:-1px;top:-1px;width:90px;height:90px;border-top:1px solid var(--accent-line);border-right:1px solid var(--accent-line);border-top-right-radius:var(--radius);pointer-events:none}
+.monogram{font-family:var(--head);font-size:4.4rem;line-height:1;color:var(--accent);letter-spacing:.02em}
+.badge{display:inline-block;margin-top:18px;font-size:.66rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);background:var(--accent-soft);border:1px solid var(--accent-line);padding:5px 11px;border-radius:999px}
+.card-title{font-size:1.5rem;margin-top:14px}
+.card-text{color:var(--muted);font-size:.95rem;margin-top:10px}
+.card-foot{display:flex;justify-content:space-between;gap:12px;margin-top:24px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:.82rem}
+
+section{padding:84px 0;scroll-margin-top:74px}
+.section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:36px}
+.section-head h2{font-size:clamp(2rem,4vw,3rem)}
+.section-sub{color:var(--muted);max-width:46ch;font-size:.96rem}
+
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.service{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:24px;display:flex;flex-direction:column;transition:border-color .25s,transform .25s}
+.service:hover{border-color:var(--accent-line);transform:translateY(-2px)}
+.service-num{font-family:var(--head);font-size:.82rem;letter-spacing:.18em;color:var(--accent)}
+.service h3{font-size:1.35rem;margin:12px 0 8px}
+.service p{color:var(--muted);font-size:.92rem;flex:1}
+.meta{margin-top:18px;padding-top:14px;border-top:1px solid var(--line);font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.price-list{margin-top:8px;border-top:1px solid var(--line)}
+.price-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 40px;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--line)}
+.service-name{font-family:var(--head);font-weight:600;font-size:1.55rem;line-height:1.15;text-transform:var(--tt)}
+.service-desc{color:var(--muted);font-size:.94rem;margin-top:4px}
+.price-side{text-align:right;white-space:nowrap}
+.meta-label{font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:600}
+
+.band{background:var(--panel);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.about-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:center}
+.about-grid h2{font-size:clamp(2rem,4vw,3rem)}
+.quote{margin:26px 0 0;font-family:var(--head);font-size:clamp(1.4rem,2.4vw,1.9rem);line-height:1.25;font-style:italic;color:var(--text);text-transform:none}
+.quote cite{display:block;margin-top:16px;font:600 .68rem/1.4 var(--body);letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-style:normal}
+.about-text p{color:var(--muted);font-size:1rem}
+.about-text p + p{margin-top:14px}
+
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+.step-num{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-family:var(--head);font-size:1.1rem;color:var(--accent);border:1px solid var(--accent-line);background:var(--accent-soft)}
+.step h3{font-size:1.25rem;margin:18px 0 8px}
+.step p{color:var(--muted);font-size:.93rem}
+
+.contact{background:var(--bg)}
+.contact-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:56px;align-items:start}
+.contact h2{font-size:clamp(2rem,4vw,3rem)}
+.contact-list{display:grid;gap:0;margin:28px 0 0}
+.contact-list div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;padding:12px 0;border-top:1px solid var(--line)}
+.contact-list div:last-child{border-bottom:1px solid var(--line)}
+.contact-list dt{font:600 .66rem/1.7 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.contact-list dd{margin:0;font-size:.95rem;overflow-wrap:anywhere}
+.contact-list a{color:var(--text);text-decoration:underline;text-underline-offset:3px}
+.note{margin-top:18px;color:var(--muted);font-size:.86rem;max-width:46ch}
+.form-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:28px;box-shadow:0 24px 50px rgba(0,0,0,.32);text-transform:none}
+.form-card h3{font-size:1.45rem;margin-bottom:16px}
+.field{margin-bottom:14px}
+.field label{display:block;font:600 .68rem/1.4 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:7px}
+input,textarea{width:100%;background:var(--bg);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:12px 14px;color:var(--text);font:500 .95rem/1.5 var(--body);font-family:var(--body)}
+textarea{resize:vertical;min-height:110px}
+input:focus,textarea:focus{border-color:var(--accent);outline:none;box-shadow:0 0 0 3px var(--accent-soft)}
+.form-card .btn{width:100%}
+.tiny{font-size:.78rem;color:var(--muted);margin-top:12px}
+
+.site-footer{border-top:1px solid var(--line);padding:30px 0 40px;color:var(--muted);font-size:.82rem}
+.footer-inner{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.site-footer b{color:var(--text)}
+.demo-note{width:100%;margin-top:14px;color:var(--muted);font-size:.76rem;line-height:1.5}
+
+@media (max-width:960px){
+  .hero-grid,.about-grid,.contact-grid{grid-template-columns:1fr;gap:40px}
+  .hero{padding:64px 0 52px}
+  .services-grid,.steps{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:860px){
+  .nav{position:fixed;top:74px;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 24px 18px;opacity:0;transform:translateY(-8px);pointer-events:none;transition:opacity .2s,transform .2s}
+  .nav.open{opacity:1;transform:none;pointer-events:auto}
+  .nav a{padding:13px 0;border-bottom:1px solid var(--line);font-size:1rem;color:var(--text)}
+  .nav a:last-child{border-bottom:0}
+  .header-cta .btn{display:none}
+  .burger{display:grid}
+}
+@media (max-width:640px){
+  .wrap{padding:0 18px}
+  section{padding:64px 0}
+  .hero{padding:52px 0 46px}
+  .hero h1{font-size:clamp(2.2rem,9.5vw,3.2rem)}
+  .services-grid,.steps{grid-template-columns:1fr}
+  .section-head{flex-direction:column;align-items:flex-start;gap:12px}
+  .contact-list div{grid-template-columns:104px minmax(0,1fr)}
+  .form-card{padding:22px}
+  .price-row{gap:10px 16px}
+  .service-name{font-size:1.35rem}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none !important}
+}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top"><span class="brand-dot" aria-hidden="true"></span>GURMANDA<small>Masažas · Dienos SPA</small></a>
+    <nav class="nav" id="nav" aria-label="Pagrindinė navigacija">
+      <a href="#paslaugos">Paslaugos</a>
+      <a href="#apie">Apie</a>
+      <a href="#kaip">Kaip tai veikia</a>
+      <a href="#kontaktai">Kontaktai</a>
+    </nav>
+    <div class="header-cta">
+      <a class="btn btn-sm" href="#kontaktai">Susisiekti</a>
+      <button class="burger" type="button" aria-label="Atidaryti meniu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" style="padding-top:84px;scroll-margin-top:0">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow">Masažas ir dienos SPA · Vilnius</div>
+        <h1>Kūnas atsipalaiduoja.<br><span class="accent">Mintis nurimsta.</span></h1>
+        <p class="lead">GURMANDA – nedidelė masažo ir dienos SPA studija Vilniuje. Čia neskubame: vienam vizitui skiriamas laikas tik jums.</p>
+        <p class="offer">Masažas arba SPA procedūra vienu vizitu. Parašykite el. paštu, ir suderinsime jums patogų laiką bei kainą.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#kontaktai">Susisiekti</a>
+          <a class="btn btn-ghost" href="#paslaugos">Paslaugos</a>
+        </div>
+        <div class="hero-facts"><span>Tolminkiemio g. 11-30, Vilnius</span><span>Dienos SPA ir masažas</span><span>Registracija el. paštu</span></div>
+      </div>
+      <aside class="hero-card" aria-label="GURMANDA">
+        <div class="monogram" aria-hidden="true">G</div>
+        <span class="badge">Vilniuje</span>
+        <h2 class="card-title">Masažas ir SPA</h2>
+        <p class="card-text">Rami aplinka, individualus dėmesys ir laikas, kai niekas neskubina.</p>
+        <div class="card-foot"><span>Tolminkiemio g. 11-30</span><span>Vilnius</span></div>
+      </aside>
+    </div>
+  </section>
+
+  <section id="paslaugos">
+    <div class="wrap">
+      <div class="section-head">
+        <div><div class="eyebrow">Paslaugos</div><h2>Ką darome</h2></div>
+        <p class="section-sub">Pasirinkite, ko norite, arba tiesiog parašykite, kas jums neramu. Padėsime išsirinkti.</p>
+      </div>
+      <div class="services-grid"><article class="service"><div class="service-num">01</div><h3>Relaksacinis masažas</h3><p>Lėti, platūs judesiai visam kūnui. Tinka po ilgos darbo savaitės.</p><div class="meta">Pagal procedūrą</div></article><article class="service"><div class="service-num">02</div><h3>Giliųjų audinių masažas</h3><p>Darbas su įsitempusiais raumenimis ir stuburo sritimi.</p><div class="meta">Pagal procedūrą</div></article><article class="service"><div class="service-num">03</div><h3>Nugaros ir pečių masažas</h3><p>Vietinė procedūra, kai labiausiai jaučiasi pečių ir tarpupečių įtampa.</p><div class="meta">Pagal procedūrą</div></article><article class="service"><div class="service-num">04</div><h3>Galvos ir veido masažas</h3><p>Atsipalaidavimas po ilgos dienos ir mažiau įtampos galvoje.</p><div class="meta">Pagal procedūrą</div></article><article class="service"><div class="service-num">05</div><h3>Dienos SPA programa</h3><p>Masažas ir papildomos procedūros vienu apsilankymu.</p><div class="meta">Pagal susitarimą</div></article><article class="service"><div class="service-num">06</div><h3>Konsultacija prieš masažą</h3><p>Aptariame, kas vargina ir kokio stiprumo masažo norite.</p><div class="meta">Įskaičiuota</div></article></div>
+    </div>
+  </section>
+
+  <section class="band" id="apie">
+    <div class="wrap about-grid">
+      <div>
+        <div class="eyebrow">Apie studiją</div>
+        <h2>Laikas tik jums</h2>
+        <blockquote class="quote">„Geras masažas prasideda nuo pokalbio.“<cite>GURMANDA, Vilnius</cite></blockquote>
+      </div>
+      <div class="about-text"><p>MB „Gurmanda“ – masažo ir dienos SPA studija Vilniuje, Tolminkiemio gatvėje. Studijos vadovė – Žydrūnė Jucevičienė.</p><p>Mums svarbu, kad vizito metu niekas netrukdytų: iš anksto suderiname laiką, procedūrą ir trukmę. O kainą pasakome prieš pradedant.</p><p>Jeigu esate pirmą kartą – parašykite, ko tiksliai norite. Padėsime išsirinkti tinkamą procedūrą.</p></div>
+    </div>
+  </section>
+
+  <section id="kaip">
+    <div class="wrap">
+      <div class="section-head">
+        <div><div class="eyebrow">Paprasta</div><h2>Kaip užsisakyti</h2></div>
+        <p class="section-sub">Viską galima suderinti vienu trumpu laišku.</p>
+      </div>
+      <div class="steps"><div class="step"><div class="step-num">1</div><h3>Parašykite</h3><p>Atsiųskite klausimą arba pageidavimą el. paštu.</p></div><div class="step"><div class="step-num">2</div><h3>Suderiname laiką</h3><p>Pasiūlysime laisvą laiką, procedūros trukmę ir kainą.</p></div><div class="step"><div class="step-num">3</div><h3>Atvykite</h3><p>Lauksime nurodytu laiku Tolminkiemio g. 11-30.</p></div></div>
+    </div>
+  </section>
+
+  <section class="contact" id="kontaktai">
+    <div class="wrap contact-grid">
+      <div>
+        <div class="eyebrow">Kontaktai</div>
+        <h2>Susisiekite</h2>
+        <p class="section-sub" style="margin-top:16px">Geriausia parašyti el. paštu: atsakysime su laisvais laikais ir paslaugų kainomis.</p>
+        <dl class="contact-list"><div><dt>Adresas</dt><dd>Tolminkiemio g. 11-30, Vilnius</dd></div><div><dt>El. paštas</dt><dd><a href="mailto:zydrune.m.j@gmail.com">zydrune.m.j@gmail.com</a></dd></div><div><dt>Registracija</dt><dd>Iš anksto, el. paštu</dd></div></dl>
+        <p class="note">Kainos ir laikai suderinami individualiai.</p>
+      </div>
+      <form class="form-card" id="leadForm">
+        <h3>Parašykite mums</h3>
+        <div class="field"><label for="name">Vardas</label><input id="name" name="name" type="text" placeholder="Pvz., Rokas" required></div>
+        <div class="field"><label for="contact">Telefonas arba el. paštas</label><input id="contact" name="contact" type="text" placeholder="Kaip su jumis susisiekti" required></div>
+        <div class="field"><label for="message">Žinutė</label><textarea id="message" name="message" rows="4" placeholder="Ko norite: masažas, SPA programa, dovana?" required></textarea></div>
+        <button class="btn" type="submit">Pasiūlyti laiką</button>
+        <p class="tiny">Paspaudus mygtuką atsidarys jūsų el. pašto programa su paruoštu laišku. Duomenys niekur nesiunčiami.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div><b>GURMANDA</b> · Tolminkiemio g. 11-30, Vilnius · <a href="mailto:zydrune.m.j@gmail.com" style="color:inherit">zydrune.m.j@gmail.com</a></div>
+    <div>© <span id="year">2027</span></div>
+    <div class="demo-note">Demonstracinis svetainės pavyzdys įmonei „MB Gurmanda“. Parengta pagal viešai prieinamus duomenis. Kainos ir detalės derinamos su įmone.</div>
+  </div>
+</footer>
+
+<script>
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+  const nav = $('#nav');
+  const burger = $('.burger');
+  burger.addEventListener('click', () => {
+    const open = nav.classList.toggle('open');
+    burger.setAttribute('aria-expanded', String(open));
+  });
+  $$('#nav a').forEach(a => a.addEventListener('click', () => {
+    nav.classList.remove('open');
+    burger.setAttribute('aria-expanded', 'false');
+  }));
+  const form = $('#leadForm');
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!form.reportValidity()) return;
+    const data = new FormData(form);
+    const subject = encodeURIComponent('Užklausa iš svetainės');
+    const body = encodeURIComponent('Vardas: ' + data.get('name') + '\nKontaktas: ' + data.get('contact') + '\n\n' + data.get('message'));
+    window.location.href = 'mailto:zydrune.m.j@gmail.com?subject=' + subject + '&body=' + body;
+  });
+  $('#year').textContent = String(new Date().getFullYear());
+</script>
+</body>
+</html>
